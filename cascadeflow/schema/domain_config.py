@@ -286,7 +286,7 @@ BUILTIN_DOMAIN_CONFIGS: dict[str, DomainConfig] = {
         description="Comparison tasks (X vs Y) with lower threshold to avoid over-escalation.",
     ),
     DOMAIN_GENERAL: DomainConfig(
-        drafter="claude-3-5-haiku-20241022",  # Fast, cheap, good quality
+        drafter="claude-haiku-4-5-20251001",  # Fast, cheap, good quality
         verifier="claude-sonnet-4-5-20250929",  # Claude Sonnet 4.5
         threshold=0.70,
         validation_method=DomainValidationMethod.QUALITY,
@@ -295,7 +295,7 @@ BUILTIN_DOMAIN_CONFIGS: dict[str, DomainConfig] = {
         description="General queries with Claude Haiku and Sonnet 4.5 verifier",
     ),
     DOMAIN_CONVERSATION: DomainConfig(
-        drafter="claude-3-5-haiku-20241022",
+        drafter="claude-haiku-4-5-20251001",
         verifier="gpt-5",
         threshold=0.65,
         validation_method=DomainValidationMethod.QUALITY,
@@ -331,7 +331,7 @@ BUILTIN_DOMAIN_CONFIGS: dict[str, DomainConfig] = {
         description="RAG with GPT-5 Mini drafter and Opus 4.5 context verification",
     ),
     DOMAIN_SUMMARY: DomainConfig(
-        drafter="claude-3-5-haiku-20241022",  # Claude Haiku - fast summarization
+        drafter="claude-haiku-4-5-20251001",  # Claude Haiku - fast summarization
         verifier="claude-sonnet-4-5-20250929",  # Sonnet 4.5 for quality summaries
         threshold=0.70,
         validation_method=DomainValidationMethod.QUALITY,

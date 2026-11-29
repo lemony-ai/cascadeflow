@@ -1,4 +1,13 @@
+import pytest
+
 from cascadeflow.schema.domain_config import get_builtin_domain_config
+
+
+@pytest.mark.parametrize("domain", ["creative", "general", "conversation", "summary"])
+def test_builtin_haiku_drafter(domain: str) -> None:
+    config = get_builtin_domain_config(domain)
+    assert config is not None
+    assert config.drafter == "claude-haiku-4-5-20251001"
 
 
 def test_builtin_creative_threshold_relaxed():
