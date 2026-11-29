@@ -296,7 +296,7 @@ export const BUILTIN_DOMAIN_CONFIGS: DomainConfigMap = {
     description: 'Structured extraction with GPT-5 Mini and syntax validation',
   },
   [Domain.CREATIVE]: {
-    drafter: 'claude-3-5-haiku-20241022', // Claude Haiku - fast creative
+    drafter: 'claude-haiku-4-5-20251001', // Claude Haiku - fast creative
     verifier: 'claude-sonnet-4-5-20250929', // Sonnet 4.5 - quality creative
     threshold: 0.60,
     validationMethod: 'quality',
@@ -304,7 +304,7 @@ export const BUILTIN_DOMAIN_CONFIGS: DomainConfigMap = {
     description: 'Creative writing with Claude Haiku and Sonnet 4.5 verification',
   },
   [Domain.GENERAL]: {
-    drafter: 'claude-3-5-haiku-20241022', // Claude Haiku - fast general ($0.25/$1.25/M)
+    drafter: 'claude-haiku-4-5-20251001', // Claude Haiku - fast general
     verifier: 'claude-sonnet-4-5-20250929', // Sonnet 4.5 - quality verification
     threshold: 0.70,
     validationMethod: 'quality',
@@ -312,7 +312,7 @@ export const BUILTIN_DOMAIN_CONFIGS: DomainConfigMap = {
     description: 'General queries with Claude Haiku and Sonnet 4.5 verification',
   },
   [Domain.CONVERSATION]: {
-    drafter: 'claude-3-5-haiku-20241022', // Claude Haiku - natural conversation
+    drafter: 'claude-haiku-4-5-20251001', // Claude Haiku - natural conversation
     verifier: 'gpt-5', // GPT-5 - excellent conversation
     threshold: 0.65,
     validationMethod: 'quality',
@@ -336,7 +336,7 @@ export const BUILTIN_DOMAIN_CONFIGS: DomainConfigMap = {
     description: 'RAG with GPT-5 Mini and Opus 4.5 context verification',
   },
   [Domain.SUMMARY]: {
-    drafter: 'claude-3-5-haiku-20241022', // Claude Haiku - fast summarization
+    drafter: 'claude-haiku-4-5-20251001', // Claude Haiku - fast summarization
     verifier: 'claude-sonnet-4-5-20250929', // Sonnet 4.5 - quality summaries
     threshold: 0.70,
     validationMethod: 'quality',
