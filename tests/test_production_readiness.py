@@ -773,6 +773,10 @@ class TestEstimateConfidenceFromLogprobs:
         assert conf is not None
         assert abs(conf - math.exp(-0.3)) < 0.01
 
+    def test_median_with_even_number_of_tokens(self):
+        conf = estimate_confidence_from_logprobs([-0.1, -1.5, -0.5, -0.3], method="median")
+        assert conf == pytest.approx(math.exp(-0.4))
+
     def test_empty_logprobs(self):
         assert estimate_confidence_from_logprobs([]) is None
 
