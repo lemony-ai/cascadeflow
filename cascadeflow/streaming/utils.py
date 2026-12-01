@@ -322,9 +322,9 @@ def estimate_confidence_from_logprobs(
             min_logprob = min(logprobs)
             confidence = math.exp(min_logprob)
         elif method == "median":
-            sorted_logprobs = sorted(logprobs)
-            median_logprob = sorted_logprobs[len(sorted_logprobs) // 2]
-            confidence = math.exp(median_logprob)
+            from statistics import median
+
+            confidence = math.exp(median(logprobs))
         else:
             return None
 

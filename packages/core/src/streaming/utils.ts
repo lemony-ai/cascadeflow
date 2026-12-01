@@ -354,7 +354,9 @@ export function estimateConfidenceFromLogprobs(
       confidence = Math.exp(minLogprob);
     } else if (method === 'median') {
       const sorted = [...logprobs].sort((a, b) => a - b);
-      const medianLogprob = sorted[Math.floor(sorted.length / 2)];
+      const mid = Math.floor(sorted.length / 2);
+      const medianLogprob =
+        sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
       confidence = Math.exp(medianLogprob);
     } else {
       return null;
