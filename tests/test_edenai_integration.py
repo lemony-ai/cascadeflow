@@ -33,7 +33,7 @@ def mock_env():
 @pytest.mark.parametrize("provider", ["edenai", "EdenAI", "EDENAI"])
 def test_model_config_accepts_edenai(provider: str) -> None:
     """``ModelConfig`` must accept 'edenai', case-insensitively."""
-    config = ModelConfig(name="anthropic/claude-haiku-4-5", provider=provider, cost=0.0)
+    config = ModelConfig(name="claude-haiku-4.5", provider=provider, cost=0.0)
     assert config.provider == "edenai"
 
 
@@ -44,7 +44,7 @@ def test_model_config_accepts_edenai(provider: str) -> None:
 
 def test_provider_registry_resolves_edenai() -> None:
     """The registry must map the validated provider key to EdenAIProvider."""
-    config = ModelConfig(name="openai/gpt-4o-mini", provider="edenai", cost=0.0)
+    config = ModelConfig(name="gpt-4o-mini", provider="edenai", cost=0.0)
     assert config.provider in PROVIDER_REGISTRY
     assert PROVIDER_REGISTRY[config.provider] is EdenAIProvider
 
@@ -70,7 +70,14 @@ def test_capability_matrix_matches_provider_implementation(mock_env) -> None:
     """Guard against the matrix drifting from the provider implementation."""
     provider = EdenAIProvider()
     capabilities = PROVIDER_CAPABILITIES["edenai"]
+
     assert provider._check_logprobs_support() == capabilities["supports_logprobs"]
+    # A declared capability has to be backed by the method the framework calls:
+    # BaseProvider._complete_with_tools_impl raises NotImplementedError when
+    # complete_with_tools is absent, so declaring tools without it would be a lie.
+    assert capabilities["supports_tools"] is callable(
+        getattr(provider, "complete_with_tools", None)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -83,14 +90,14 @@ def test_cascade_agent_initializes_edenai_provider(mock_env) -> None:
     from cascadeflow import CascadeAgent
 
     models = [
-        ModelConfig(name="openai/gpt-4o-mini", provider="edenai", cost=0.00015),
-        ModelConfig(name="anthropic/claude-sonnet-4-5", provider="edenai", cost=0.003),
+        ModelConfig(name="gpt-4o-mini", provider="edenai", cost=0.00015),
+        ModelConfig(name="claude-sonnet-4.5", provider="edenai", cost=0.003),
     ]
     agent = CascadeAgent(models=models)
 
     assert "edenai" in agent.providers
     assert isinstance(agent.providers["edenai"], EdenAIProvider)
-    # Multi-instance lookup: one provider instance per configured model.
+    # Every configured model resolves to an Eden AI provider instance.
     for model in models:
         assert isinstance(agent._get_provider(model), EdenAIProvider)
 
@@ -100,7 +107,7 @@ def test_cascade_agent_honours_custom_base_url(mock_env) -> None:
     from cascadeflow import CascadeAgent
 
     model = ModelConfig(
-        name="openai/gpt-4o-mini",
+        name="gpt-4o-mini",
         provider="edenai",
         cost=0.00015,
         base_url="https://api.eu.edenai.run/v3",
