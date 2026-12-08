@@ -63,7 +63,7 @@ class ToolQualityScore:
 
     overall_score: float  # 0.0-1.0 overall quality
     threshold_used: float  # Threshold applied
-    is_valid: bool  # Did it pass threshold?
+    is_valid: bool  # Passed structural checks (JSON, schema, tool exists) and score threshold
 
     # 5-Level validation results
     json_valid: bool  # Level 1
@@ -195,7 +195,7 @@ class ToolQualityValidator:
             + self.LEVEL_WEIGHTS["parameters_sensible"] * (1.0 if parameters_sensible else 0.0)
         )
 
-        is_valid = score >= threshold
+        is_valid = json_valid and schema_valid and tool_exists and score >= threshold
 
         # Collect issues
         issues = []
