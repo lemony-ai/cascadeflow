@@ -293,7 +293,9 @@ export class VercelAISDKProvider extends BaseProvider {
       return baseFactory;
     }
 
+    const isPerplexity = this.name === 'perplexity';
     const hasCustomConfig =
+      isPerplexity ||
       this.config.apiKey ||
       this.config.baseUrl ||
       this.config.extra?.vercelProviderOptions ||
@@ -316,14 +318,36 @@ export class VercelAISDKProvider extends BaseProvider {
     }
 
     const baseUrl = resolveBaseUrl(spec, this.config);
+    const extraOptions = (this.config.extra?.vercelProviderOptions ?? {}) as Record<string, any>;
+    const existingHeaders: Record<string, string> = {
+      ...((this.config.extra?.vercelProviderHeaders as Record<string, string> | undefined) ?? {}),
+      ...((extraOptions.headers as Record<string, string> | undefined) ?? {}),
+    };
+    let shouldAddPerplexityHeader = false;
+    if (isPerplexity) {
+      const effectiveBaseUrl = baseUrl || extraOptions.baseURL || extraOptions.baseUrl;
+      let isPerplexityHost = !effectiveBaseUrl;
+      if (effectiveBaseUrl) {
+        try {
+          isPerplexityHost = new URL(effectiveBaseUrl).hostname.toLowerCase() === 'api.perplexity.ai';
+        } catch {
+          isPerplexityHost = false;
+        }
+      }
+      const hasIntegrationHeader = Object.keys(existingHeaders).some(
+        (key) => key.toLowerCase() === 'x-pplx-integration'
+      );
+      shouldAddPerplexityHeader = isPerplexityHost && !hasIntegrationHeader;
+    }
+    const headers = shouldAddPerplexityHeader
+      ? { ...existingHeaders, 'X-Pplx-Integration': 'cascadeflow' }
+      : existingHeaders;
     const options = {
       apiKey,
       baseURL: baseUrl,
       baseUrl,
-      ...(this.config.extra?.vercelProviderHeaders
-        ? { headers: this.config.extra?.vercelProviderHeaders }
-        : {}),
-      ...(this.config.extra?.vercelProviderOptions ?? {}),
+      ...extraOptions,
+      ...(Object.keys(headers).length > 0 ? { headers } : {}),
     };
 
     return createFactory(options);
